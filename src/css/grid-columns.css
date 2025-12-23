@@ -1,0 +1,102 @@
+/**
+ * Grid Columns DSL - CSS Styles
+ *
+ * A CSS Grid-based layout system for Docusaurus.
+ *
+ * Usage:
+ *   Import this file in your Docusaurus custom.css or component.
+ *
+ * CSS Custom Properties:
+ *   --grid-cols: Number of grid columns (default: 12)
+ *   --grid-gap: Gap between columns (default: 16px)
+ *   --col-span: Column span on desktop
+ *   --col-span-md: Column span on tablet
+ *   --col-span-sm: Column span on mobile
+ */
+
+/* ===================== */
+/* Grid Container        */
+/* ===================== */
+
+.grid-columns {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols, 12), 1fr);
+  gap: var(--grid-gap, 16px);
+  width: 100%;
+}
+
+/* ===================== */
+/* Grid Column           */
+/* ===================== */
+
+.grid-col {
+  grid-column: span var(--col-span, 12);
+  min-width: 0; /* Prevent overflow issues with flex/grid children */
+}
+
+/* ===================== */
+/* Responsive Breakpoints */
+/* ===================== */
+
+/* Tablet breakpoint (max-width: 996px) */
+@media (max-width: 996px) {
+  .grid-col {
+    grid-column: span var(--col-span-md, var(--col-span, 12));
+  }
+}
+
+/* Mobile breakpoint (max-width: 768px) */
+@media (max-width: 768px) {
+  .grid-col {
+    grid-column: span var(--col-span-sm, var(--col-span-md, var(--col-span, 12)));
+  }
+}
+
+/* ===================== */
+/* Auto-wrap behavior    */
+/* ===================== */
+
+/*
+ * CSS Grid automatically wraps items when cumulative span exceeds
+ * the grid column count. No additional CSS is needed for this behavior.
+ *
+ * Example: In a 12-column grid, two cols with span=8 will wrap:
+ *   Row 1: [col span=8][empty 4]
+ *   Row 2: [col span=8][empty 4]
+ */
+
+/* ===================== */
+/* Utility classes       */
+/* ===================== */
+
+/* Full-width column */
+.grid-col--full {
+  grid-column: 1 / -1;
+}
+
+/* Center content within column */
+.grid-col--center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===================== */
+/* Docusaurus Integration */
+/* ===================== */
+
+/*
+ * Ensure grid works well within Docusaurus markdown content.
+ * Adjust margins to match Docusaurus prose spacing.
+ */
+.markdown .grid-columns {
+  margin-bottom: var(--ifm-leading);
+}
+
+.markdown .grid-col > :first-child {
+  margin-top: 0;
+}
+
+.markdown .grid-col > :last-child {
+  margin-bottom: 0;
+}

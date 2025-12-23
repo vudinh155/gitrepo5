@@ -1,0 +1,48 @@
+{
+  "name": "@docusaurus/remark-grid-columns",
+  "version": "1.0.0",
+  "description": "Grid-based column layout DSL for Docusaurus using Markdown Directives",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src --ext .ts,.tsx",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "docusaurus",
+    "remark",
+    "remark-plugin",
+    "mdx",
+    "grid",
+    "columns",
+    "layout",
+    "markdown-directive"
+  ],
+  "author": "",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "dependencies": {
+    "unist-util-visit": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "remark-directive": "^3.0.0",
+    "remark-parse": "^11.0.0",
+    "typescript": "^5.3.0",
+    "unified": "^11.0.0",
+    "vitest": "^1.0.0"
+  }
+}
